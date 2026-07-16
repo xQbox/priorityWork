@@ -6,7 +6,6 @@
 
 static int read_size(int *n);
 static int read_ints(int *dst, size_t count);
-static int has_trailing_garbage(void);
 static void multiply(const int *a, const int *b, long long *c, int n);
 static void print_matrix(const long long *c, int n);
 
@@ -33,9 +32,6 @@ int main(void) {
     if (rc == SUCCESS) {
         rc = read_ints(b, (size_t)n * (size_t)n);
     }
-    if (rc == SUCCESS && has_trailing_garbage()) {
-        rc = ERROR;
-    }
     if (rc == SUCCESS) {
         multiply(a, b, c, n);
         print_matrix(c, n);
@@ -61,17 +57,6 @@ static int read_ints(int *dst, size_t count) {
     for (size_t i = 0; i < count && rc == SUCCESS; ++i) {
         if (scanf("%d", &dst[i]) != 1) {
             rc = ERROR;
-        }
-    }
-    return rc;
-}
-
-static int has_trailing_garbage(void) {
-    int rc = 0;
-    int c = 0;
-    while ((c = getchar()) != EOF) {
-        if (c != ' ' && c != '\t' && c != '\n' && c != '\r') {
-            rc = 1;
         }
     }
     return rc;
