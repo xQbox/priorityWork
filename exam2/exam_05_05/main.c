@@ -11,7 +11,7 @@ int push_back(int **arr, size_t *readed_size, size_t *capacity, int value) {
         int *p = realloc(*arr, sizeof(int) * n_cap);
         if (p == NULL) {
             rc = ERROR;
-        }else {
+        } else {
             *arr = p;
             *capacity = n_cap;
         }
